@@ -169,9 +169,10 @@ Ejemplos:
 ¿Cuántos correos sin leer tengo?
 ```
 
+Estado: En desarrollo 🚧
+
 ---
 
-Estado: En desarrollo 🚧
 
 ## 💼 Versión 3.0 - Productividad Corporativa
 
