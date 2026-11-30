@@ -3,7 +3,8 @@ import customtkinter as ctk
 from ollama import chat as ollama_chat
 import json
 import os
-
+import subprocess
+import webbrowser
 # -----------------------------
 # Configuración visual
 # -----------------------------
@@ -123,6 +124,171 @@ def enviar():
 
     mensaje = entrada.get().strip()
 
+    # Comando limpiar
+    if mensaje.lower() == "/limpiar":
+
+        chatbox.delete("1.0", "end")
+
+        chatbox.insert(
+            "end",
+            "🤖 J.A.R.V.I.S.: Conversación limpiada.\n\n"
+        )
+
+        entrada.delete(0, "end")
+
+        return
+
+        # Comando ayuda
+    if mensaje.lower() == "/ayuda":
+
+        mostrar_respuesta(
+            "Comandos disponibles:\n\n"
+            "/ayuda\n"
+            "/limpiar\n"
+            "/oscuro\n"
+            "/claro\n\n"
+            "abre calculadora\n"
+            "abre bloc de notas\n"
+            "abre el correo\n"
+            "abre slack\n"
+            "abre teams\n"
+            "abre github\n"
+        )
+
+        entrada.delete(0, "end")
+
+        return
+
+    # Tema oscuro
+    if mensaje.lower() == "/oscuro":
+
+        ctk.set_appearance_mode("dark")
+
+        mostrar_respuesta(
+            "Modo oscuro activado."
+        )
+
+        entrada.delete(0, "end")
+
+        return
+
+    # Tema claro
+    if mensaje.lower() == "/claro":
+
+        ctk.set_appearance_mode("light")
+
+        mostrar_respuesta(
+            "Modo claro activado."
+        )
+
+        entrada.delete(0, "end")
+
+        return
+
+        # Abrir calculadora
+    if mensaje.lower() == "abre calculadora":
+
+        subprocess.Popen("calc.exe")
+
+        mostrar_respuesta(
+            "Abriendo calculadora."
+        )
+
+        entrada.delete(0, "end")
+
+        return
+
+    # Abrir bloc de notas
+    if mensaje.lower() == "abre bloc de notas":
+
+        subprocess.Popen("notepad.exe")
+
+        mostrar_respuesta(
+            "Abriendo Bloc de notas."
+        )
+
+        entrada.delete(0, "end")
+
+        return
+    
+        # Abrir slack
+    if mensaje.lower() == "abre slack":
+
+        subprocess.Popen("slack.exe")
+
+        mostrar_respuesta(
+            "Abriendo Slack."
+        )
+
+        entrada.delete(0, "end")
+
+        return
+
+    # Abrir Outlook
+    if mensaje.lower() == "abre el correo":
+
+        try:
+
+            webbrowser.open("https://outlook.cloud.microsoft/mail/")
+
+            mostrar_respuesta(
+                "Abriendo Outlook."
+            )
+
+        except:
+
+            mostrar_respuesta(
+                "No he podido localizar Outlook."
+            )
+
+        entrada.delete(0, "end")
+
+        return
+    
+    #Abrir github
+    if mensaje.lower() == "abre github":
+    
+            try:
+    
+                webbrowser.open("https://github.com/dashboard")
+    
+                mostrar_respuesta(
+                    "Abriendo Github."
+                )
+    
+            except:
+    
+                mostrar_respuesta(
+                    "No he podido localizar Github."
+                )
+    
+            entrada.delete(0, "end")
+    
+            return
+
+    # Abrir Teams
+    if mensaje.lower() == "abre teams":
+
+        try:
+
+
+            os.startfile("ms-teams:")
+
+
+            mostrar_respuesta(
+                "Abriendo Microsoft Teams."
+            )
+
+        except:
+
+            mostrar_respuesta(
+                "No he podido localizar Microsoft Teams."
+            )
+
+        entrada.delete(0, "end")
+
+        return
+
     if not mensaje:
         return
 
@@ -138,7 +304,9 @@ def enviar():
     )
 
     global animacion_id
+
     animacion_id = 0
+
     animar_pensando()
 
     entrada.delete(0, "end")
@@ -148,6 +316,8 @@ def enviar():
         args=(mensaje,),
         daemon=True
     ).start()
+
+    
 # -----------------------------
 # Título
 # -----------------------------
@@ -195,11 +365,7 @@ chatbox.insert(
     "end",
     "🤖 IA: Hola Quim 👋\n"
     "Soy RubioDesk Assistant, casi J.A.R.V.I.S.\n"
-    "Ya estoy conectado a Ollama y listo para ayudarte.\n\n"
-    "Prueba preguntas como:\n"
-    "• ¿Qué es Kubernetes?\n"
-    "• Hazme una función Python\n"
-    "• Explícame Docker\n\n"
+    "Usa el comando /ayuda para ver todas mis funcionalidades.\n\n"
 )
 
 # -----------------------------
