@@ -139,6 +139,7 @@ def mostrar_chat():
 def ocultar_chat():
 
     app.withdraw()
+    
 def mostrar_launcher():
 
     centrar_launcher()
