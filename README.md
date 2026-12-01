@@ -135,11 +135,11 @@ Estado: Completada ✅
 
 ## 🔄 Versión 1.1 - Mejoras de Productividad
 
-- [ ] Streaming de respuestas
-- [ ] Comandos internos
-- [ ] Limpiar conversación
-- [ ] Cambio de tema claro/oscuro
-- [ ] Apertura de aplicaciones
+- [x] Streaming de respuestas
+- [x] Comandos internos
+- [x] Limpiar conversación
+- [x] Cambio de tema claro/oscuro
+- [x] Apertura de aplicaciones
 
 Ejemplos:
 
@@ -148,8 +148,6 @@ abre outlook
 abre teams
 abre calculadora
 ```
-
-Estado: En desarrollo 🚧
 
 ---
 
@@ -171,7 +169,10 @@ Ejemplos:
 ¿Cuántos correos sin leer tengo?
 ```
 
+Estado: En desarrollo 🚧
+
 ---
+
 
 ## 💼 Versión 3.0 - Productividad Corporativa
 
