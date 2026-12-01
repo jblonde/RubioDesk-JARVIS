@@ -5,9 +5,12 @@ import json
 import os
 import subprocess
 import webbrowser
+import keyboard
+
 # -----------------------------
 # Configuración visual
 # -----------------------------
+
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
@@ -15,6 +18,154 @@ ctk.set_default_color_theme("blue")
 # Ventana principal
 # -----------------------------
 app = ctk.CTk()
+launcher = ctk.CTkToplevel(app)
+launcher.title("J.A.R.V.I.S.")
+launcher.geometry("600x70")
+launcher.withdraw()
+launcher.attributes("-topmost", True)
+launcher.resizable(False, False)
+
+entrada_launcher = ctk.CTkEntry(
+    launcher,
+    placeholder_text="Escribe un comando..."
+)
+
+def centrar_launcher():
+
+    ancho = 600
+    alto = 70
+
+    x = (launcher.winfo_screenwidth() // 2) - (ancho // 2)
+    y = (launcher.winfo_screenheight() // 2) - (alto // 2)
+
+    launcher.geometry(
+        f"{ancho}x{alto}+{x}+{y}"
+    )
+
+    
+entrada_launcher.pack(
+    fill="both",
+    expand=True,
+    padx=10,
+    pady=10
+)
+
+def ejecutar_launcher(event=None):
+
+    print("ENTER DETECTADO")
+
+    comando = entrada_launcher.get().strip().lower()
+
+    if comando == "abre calculadora":
+
+        subprocess.Popen("calc.exe")
+
+    elif comando == "abre bloc de notas":
+
+        subprocess.Popen("notepad.exe")
+
+    elif comando == "abre teams":
+
+        try:
+            os.startfile("ms-teams:")
+        except:
+            pass
+
+    elif comando == "abre el correo":
+
+        try: 
+
+            webbrowser.open(
+        "https://outlook.cloud.microsoft/mail/"
+    )
+        except:
+            pass
+    elif comando == "abre github":
+    
+            try: 
+    
+                webbrowser.open(
+            "https://github.com/dashboard"
+        )
+            except:
+                pass    
+
+    elif comando == "abre slack":
+
+        try:
+            os.startfile("slack:")
+        except:
+            pass
+
+    elif comando == "chat":
+
+        mostrar_chat()
+
+        ocultar_launcher()
+
+
+entrada_launcher.bind(
+    "<Return>",
+    ejecutar_launcher
+)
+
+def mostrar_ventana():
+
+    app.deiconify()
+    app.attributes("-topmost", True)
+    app.lift()
+    app.focus_force()
+    entrada.focus_set()
+    app.after(
+        500,
+        lambda: app.attributes("-topmost", False)
+    )
+def mostrar_chat():
+
+    app.deiconify()
+
+    app.attributes("-topmost", True)
+
+    app.lift()
+
+    app.focus_force()
+
+    entrada.focus_set()
+
+    app.after(
+        500,
+        lambda: app.attributes("-topmost", False)
+    )
+def ocultar_chat():
+
+    app.withdraw()
+def mostrar_launcher():
+
+    centrar_launcher()
+
+    launcher.deiconify()
+
+    launcher.lift()
+
+    launcher.focus_force()
+
+    entrada_launcher.delete(0, "end")
+
+    entrada_launcher.focus_set()
+
+def ocultar_launcher():
+
+    launcher.withdraw()
+
+def ocultar_ventana():
+
+    app.withdraw()
+
+    entrada_launcher.bind(
+    "<Return>",
+    ejecutar_launcher
+)
+
 app.title("RubioDesk Assistant")
 app.geometry("800x550")
 
@@ -168,6 +319,8 @@ def enviar():
             "Modo oscuro activado."
         )
 
+        ocultar_ventana()
+
         entrada.delete(0, "end")
 
         return
@@ -180,6 +333,8 @@ def enviar():
         mostrar_respuesta(
             "Modo claro activado."
         )
+
+        ocultar_ventana()
 
         entrada.delete(0, "end")
 
@@ -194,6 +349,8 @@ def enviar():
             "Abriendo calculadora."
         )
 
+        ocultar_ventana()
+
         entrada.delete(0, "end")
 
         return
@@ -207,6 +364,8 @@ def enviar():
             "Abriendo Bloc de notas."
         )
 
+        ocultar_ventana()
+
         entrada.delete(0, "end")
 
         return
@@ -219,6 +378,8 @@ def enviar():
         mostrar_respuesta(
             "Abriendo Slack."
         )
+
+        ocultar_ventana()
 
         entrada.delete(0, "end")
 
@@ -235,11 +396,15 @@ def enviar():
                 "Abriendo Outlook."
             )
 
+            ocultar_ventana()
+
         except:
 
             mostrar_respuesta(
                 "No he podido localizar Outlook."
             )
+
+            ocultar_ventana()
 
         entrada.delete(0, "end")
 
@@ -255,12 +420,16 @@ def enviar():
                 mostrar_respuesta(
                     "Abriendo Github."
                 )
+
+                ocultar_ventana()
     
             except:
     
                 mostrar_respuesta(
                     "No he podido localizar Github."
                 )
+
+                ocultar_ventana()
     
             entrada.delete(0, "end")
     
@@ -278,6 +447,8 @@ def enviar():
             mostrar_respuesta(
                 "Abriendo Microsoft Teams."
             )
+
+            ocultar_ventana()
 
         except:
 
@@ -396,4 +567,16 @@ entrada.focus()
 # -----------------------------
 # Iniciar aplicación
 # -----------------------------
+app.withdraw()
+
+keyboard.add_hotkey(
+    "ctrl+alt+j",
+    mostrar_chat
+)
+
+keyboard.add_hotkey(
+    "ctrl+alt+b",
+    mostrar_launcher
+)
+
 app.mainloop()
