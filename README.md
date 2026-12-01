@@ -2,19 +2,21 @@
 
 > Joaquim Artificial Responsive Virtual Intelligence System
 
-RubioDesk J.A.R.V.I.S. es un asistente personal de escritorio desarrollado en Python que combina una interfaz gráfica moderna con inteligencia artificial local mediante Ollama.
+RubioDesk J.A.R.V.I.S. es un asistente personal de escritorio desarrollado en Python que combina inteligencia artificial local, automatización de escritorio y herramientas de productividad accesibles mediante atajos globales.
 
-El objetivo del proyecto es evolucionar desde un asistente conversacional local hasta un asistente de productividad capaz de consultar Outlook, resumir correos, mostrar reuniones, gestionar tickets y ayudar en tareas diarias.
+El objetivo del proyecto es evolucionar desde un asistente conversacional local hasta una plataforma de productividad capaz de integrarse con Outlook, Teams, Microsoft 365, sistemas de tickets corporativos y automatizaciones del sistema.
 
 ---
 
-## 🚀 Características actuales
+# 🚀 Características actuales
 
-✅ Interfaz gráfica moderna con CustomTkinter
+## 🧠 Inteligencia Artificial Local
 
 ✅ Integración con Ollama
 
-✅ IA ejecutándose localmente
+✅ Modelo Llama 3.2
+
+✅ Conversación contextual
 
 ✅ Memoria conversacional
 
@@ -22,34 +24,136 @@ El objetivo del proyecto es evolucionar desde un asistente conversacional local 
 
 ✅ Respuestas en español
 
-✅ Conversaciones contextuales
+✅ Funcionamiento 100% local
 
-✅ Proyecto 100% Python
+✅ Sin dependencias cloud para la IA
 
 ---
 
-## 🛠️ Tecnologías utilizadas
+## ⚡ Quick Launcher
+
+Nuevo launcher rápido inspirado en PowerToys Run, Raycast y Alfred.
+
+### Atajo global
+
+```text
+CTRL + ALT + B
+```
+
+Permite lanzar acciones rápidas desde cualquier aplicación.
+
+### Ejemplos
+
+```text
+abre outlook
+abre teams
+abre slack
+abre calculadora
+abre bloc de notas
+```
+
+### Características
+
+✅ Aparición instantánea
+
+✅ Enfoque automático
+
+✅ Ejecución sin ratón
+
+✅ Ocultación automática
+
+✅ Productividad rápida
+
+---
+
+## 💬 Chat Completo J.A.R.V.I.S.
+
+Nueva interfaz independiente para conversaciones con IA.
+
+### Atajo global
+
+```text
+CTRL + ALT + J
+```
+
+Funciones:
+
+✅ Conversación contextual
+
+✅ Memoria de conversación
+
+✅ Historial persistente
+
+✅ IA local mediante Ollama
+
+✅ Modo chat independiente
+
+---
+
+## 🎛️ Comandos internos
+
+Disponibles desde la interfaz principal:
+
+```text
+/ayuda
+
+/limpiar
+
+/claro
+
+/oscuro
+```
+
+---
+
+## 🚀 Apertura de aplicaciones
+
+Actualmente soportado:
+
+✅ Microsoft Outlook
+
+✅ Microsoft Teams
+
+✅ Slack
+
+✅ Calculadora
+
+✅ Bloc de notas
+
+✅ Apertura de páginas web
+
+---
+
+# 🛠️ Tecnologías utilizadas
 
 - Python
 - CustomTkinter
 - Ollama
 - Llama 3.2
+- Keyboard
 - JSON
 - Threading
+- Webbrowser
+- Subprocess
 
 ---
 
-## 📸 Estado actual
+# 📸 Estado actual
 
 Actualmente J.A.R.V.I.S. es capaz de:
 
-- Mantener conversaciones con IA local.
+- Mantener conversaciones mediante IA local.
 - Recordar información durante la conversación.
-- Almacenar historial.
-- Ejecutarse mediante una interfaz gráfica de escritorio.
-- Funcionar sin depender de servicios cloud externos.
+- Almacenar historial persistente.
+- Ejecutar aplicaciones del sistema.
+- Lanzar servicios web.
+- Trabajar con dos interfaces independientes.
+- Ejecutarse mediante atajos globales del teclado.
+- Funcionar sin depender de servicios externos de IA.
 
-Ejemplo:
+---
+
+## Ejemplo de memoria
 
 ```text
 Usuario:
@@ -67,51 +171,67 @@ Tu moto es blanca.
 
 ---
 
-## ⚙️ Instalación
+## Ejemplo de launcher
 
-### 1. Clonar repositorio
+```text
+CTRL + ALT + B
+
+> abre teams
+```
+
+↓
+
+```text
+Teams abierto
+```
+
+---
+
+# ⚙️ Instalación
+
+## Clonar repositorio
 
 ```bash
 git clone https://github.com/jblonde/RubioDesk-JARVIS.git
 ```
 
-### 2. Entrar en la carpeta
+## Entrar en la carpeta
 
 ```bash
 cd RubioDesk-JARVIS
 ```
 
-### 3. Crear entorno virtual
+## Crear entorno virtual
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Activar entorno
-
-Windows:
+## Activar entorno virtual
 
 ```bash
 venv\Scripts\activate
 ```
 
-### 5. Instalar dependencias
+## Instalar dependencias
 
 ```bash
-pip install customtkinter ollama
+pip install customtkinter
+pip install ollama
+pip install keyboard
 ```
 
-### 6. Instalar Ollama
+## Instalar Ollama
 
 https://ollama.com
 
-### 7. Descargar modelo
+## Descargar modelo
 
 ```bash
 ollama pull llama3.2
 ```
 
-### 8. Ejecutar
+## Ejecutar
 
 ```bash
 python app.py
@@ -119,45 +239,69 @@ python app.py
 
 ---
 
-# 🗺️ Hoja de ruta
+# 📌 Estado de versiones
+
+| Versión | Estado | Descripción |
+|----------|----------|----------|
+| v1.0.0 | ✅ | IA Local |
+| v1.1.0 | ✅ | Productividad y comandos |
+| v1.2.0 | ✅ | Quick Launcher |
+| v1.3.0 | 🚧 | Streaming de respuestas |
+| v2.0.0 | 🚧 | Integración Microsoft 365 |
+
+---
+
+# 🗺️ Roadmap
 
 ## ✅ Versión 1.0 - IA Local
 
 - [x] Interfaz gráfica
 - [x] Integración Ollama
-- [x] Memoria de conversación
+- [x] Memoria conversacional
 - [x] Historial persistente
 - [x] Conversación contextual
 
-Estado: Completada ✅
-
 ---
 
-## 🔄 Versión 1.1 - Mejoras de Productividad
+## ✅ Versión 1.1 - Productividad
 
-- [x] Streaming de respuestas
 - [x] Comandos internos
+- [x] Sistema de ayuda
 - [x] Limpiar conversación
-- [x] Cambio de tema claro/oscuro
+- [x] Cambio de tema claro / oscuro
 - [x] Apertura de aplicaciones
-
-Ejemplos:
-
-```text
-abre outlook
-abre teams
-abre calculadora
-```
+- [x] Apertura de servicios web
 
 ---
 
-## 📅 Versión 2.0 - Outlook Integration
+## ✅ Versión 1.2 - Quick Launcher
+
+- [x] Launcher independiente
+- [x] Hotkey global CTRL + ALT + B
+- [x] Hotkey global CTRL + ALT + J
+- [x] Separación Launcher / Chat
+- [x] Gestión automática de enfoque
+- [x] Productividad rápida
+
+---
+
+## 🚧 Versión 1.3 - Experiencia Conversacional
+
+- [ ] Streaming de respuestas estilo ChatGPT
+- [ ] Escritura progresiva
+- [ ] Historial visual mejorado
+- [ ] Ajustes avanzados
+
+---
+
+## 📅 Versión 2.0 - Microsoft 365
 
 - [ ] Microsoft Graph
 - [ ] Outlook Calendar
 - [ ] Correos pendientes
 - [ ] Agenda diaria
 - [ ] Próxima reunión
+- [ ] Resumen inteligente de la jornada
 
 Ejemplos:
 
@@ -169,14 +313,11 @@ Ejemplos:
 ¿Cuántos correos sin leer tengo?
 ```
 
-Estado: En desarrollo 🚧
-
 ---
-
 
 ## 💼 Versión 3.0 - Productividad Corporativa
 
-- [ ] Microsoft Teams
+- [ ] Teams Integration
 - [ ] Jira
 - [ ] Azure DevOps
 - [ ] ServiceNow
@@ -186,6 +327,8 @@ Ejemplos:
 
 ```text
 ¿Cuántos tickets tengo asignados?
+
+¿Hay incidencias críticas?
 
 ¿Quién me ha escrito hoy en Teams?
 ```
@@ -218,9 +361,9 @@ Buenos días Joaquim.
 
 Tienes:
 
-• 3 reuniones hoy
-• 5 correos sin leer
-• 2 tickets asignados
+- 3 reuniones hoy
+- 5 correos sin leer
+- 2 tickets asignados
 
 Próxima reunión:
 10:30 - Seguimiento de Proyecto
@@ -228,23 +371,11 @@ Próxima reunión:
 
 ---
 
-## 🎯 Objetivo final
+# 🎯 Objetivo final
 
 Convertir RubioDesk J.A.R.V.I.S. en un asistente personal de productividad capaz de combinar:
 
-- Inteligencia artificial local
-- Microsoft 365
-- Outlook
-- Teams
-- Tickets corporativos
-- Automatización del escritorio
+✅ Inteligencia Artificial Local
 
-Todo ello ejecutándose desde una única aplicación de escritorio desarrollada en Python.
+✅ Microsoft 365
 
----
-
-## 👨‍💻 Autor
-
-Joaquim Rubio Fernández
-
-Proyecto personal desarrollado con Python, Ollama y CustomTkinter.
