@@ -27,6 +27,7 @@ El objetivo del proyecto es evolucionar desde un asistente conversacional local 
 ✅ Funcionamiento 100% local
 
 ✅ Sin dependencias cloud para la IA
+
 <img width="448" height="73" alt="image" src="https://github.com/user-attachments/assets/3e98f178-6359-426c-b47a-01624b60c7c5" />
 <img width="791" height="406" alt="image" src="https://github.com/user-attachments/assets/b189963e-7409-4cff-bf12-5b610a6b5d78" />
 
